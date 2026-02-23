@@ -1,0 +1,30 @@
+
+openapi: 3.0.3
+info:
+  title: User Service
+  version: 1.0.0
+paths:
+  /users/{id}:
+    get:
+      operationId: getUserDetails
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  name: { type: string }
+                  email: { type: string, format: email }
+                  meta:
+                    type: object
+                    properties:
+                      timestamp: { type: string, format: date-time }
+                      requestId: { type: string }

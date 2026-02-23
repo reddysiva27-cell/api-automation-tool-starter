@@ -1,0 +1,6 @@
+
+For getUserDetails:
+- Status must be 200.
+- Name must not be blank.
+- Email must be a valid email.
+- Ignore meta.timestamp and meta.requestId.

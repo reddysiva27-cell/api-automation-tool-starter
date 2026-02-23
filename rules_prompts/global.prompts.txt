@@ -1,0 +1,4 @@
+
+# Global prompts → compiled rules
+Ignore volatile timestamps and request IDs in responses.
+Treat email fields as RFC5322-compliant emails.

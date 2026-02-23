@@ -1,0 +1,50 @@
+
+project: "API Automation Tool"
+paths:
+  specs: "./specs"
+  workbooks: "./workbooks"
+  rules_prompts: "./rules_prompts"
+  rules_compiled: "./rules_compiled"
+  baselines: "./baselines"
+  reports: "./reports"
+
+envs:
+  qa:
+    base_url: "https://qa.api.example.com"
+    auth:
+      type: bearer
+      token: "${QA_TOKEN}"
+    normalization:
+      default_ignore_headers: ["Date", "Server", "Set-Cookie"]
+      redact_paths: ["$.meta.requestId", "$.accessToken"]
+      sort_arrays_at: ["$.items[*]"]
+
+quality_gates:
+  fail_on_failed: true
+  max_pending_review: 0
+
+llm:
+  mode: compile                 # off|compile|assist|fuzz|always
+  provider: local
+  model: "llama3-8b-instruct"
+  temperature: 0.0
+  seed: 42
+  caching:
+    enabled: true
+    cache_dir: ".cache/llm"
+  governance:
+    require_approval: true
+    write_location: "./rules_compiled"
+    audit_log: "./audit/llm_actions.log"
+
+synthetic:
+  deterministic: true
+  seed: 1337
+  default_count:
+    positive: 20
+    negative: 20
+  fuzz:
+    enabled: false
+    count: 200
+    store_at: "./synthetic/fuzz"
+    exclude_from_baseline: true
